@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inkline Blog</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Inkline Blog</p>
+        <h1>Write, discuss, refine.</h1>
+      </div>
+      <div class="account" id="accountPanel"></div>
+    </header>
+
+    <main class="layout">
+      <section class="composer" aria-label="Create or edit a blog post">
+        <div class="section-title">
+          <h2 id="formHeading">New post</h2>
+          <button class="ghost hidden" id="cancelEditBtn" type="button">Cancel edit</button>
+        </div>
+        <form id="postForm">
+          <label>
+            Title
+            <input id="postTitle" name="title" maxlength="120" autocomplete="off" placeholder="A practical idea worth sharing">
+          </label>
+          <label>
+            Body
+            <textarea id="postContent" name="content" rows="10" placeholder="Write the full post here..."></textarea>
+          </label>
+          <button class="primary" type="submit" id="postSubmitBtn">Publish post</button>
+        </form>
+      </section>
+
+      <section class="feed" aria-label="Blog posts">
+        <div class="feed-header">
+          <div>
+            <p class="eyebrow">Community feed</p>
+            <h2>Recent posts</h2>
+          </div>
+          <label class="search">
+            <span>Search</span>
+            <input id="searchInput" autocomplete="off" placeholder="Title, body, or author">
+          </label>
+        </div>
+        <div id="message" class="message" role="status"></div>
+        <div id="posts" class="posts"></div>
+      </section>
+    </main>
+
+    <template id="authTemplate">
+      <form class="auth" id="authForm">
+        <input name="username" autocomplete="username" placeholder="Username">
+        <input name="password" type="password" autocomplete="current-password" placeholder="Password">
+        <button class="primary" name="mode" value="login" type="submit">Log in</button>
+        <button class="secondary" name="mode" value="register" type="submit">Register</button>
+      </form>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
